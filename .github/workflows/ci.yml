@@ -7,7 +7,7 @@ on:
 
 jobs:
   sample-test:
-    runs-on:ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: I need to print something
