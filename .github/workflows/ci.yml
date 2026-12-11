@@ -3,7 +3,7 @@ name: This is my CI file
 on:
   push:
     branches:
-      -main
+      - main
 
 jobs:
   sample-test:
@@ -11,7 +11,8 @@ jobs:
 
     steps:
       - name: I need to print something
-        run: echo 'I am printing it via github actions'
+        run: echo 'I am printing it via the github actions'
 
+    steps:
       - name: I can make CI checks
         run: echo 'CI validations goes here'
