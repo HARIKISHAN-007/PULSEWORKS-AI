@@ -1,0 +1,33 @@
+name: To execute frontend tests
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  MONGO_URL: mongodb+srv://harikishanj2025cse_db_user:kishan2602@cluster0.clz6i19.mongodb.net/
+  JWT_SECRET: some-random-long-string
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: /frontend
+
+    steps:
+      - name: Checking into the repo
+        uses: actions/checkout@v7
+
+      - name: Set up node variation
+        uses: actions/setup-node@v7
+        with:
+          node-version "26"
+
+      - name: Install dependencies
+        run: npm ci 
+
+      - name: Run the test
+        run: npm run build
