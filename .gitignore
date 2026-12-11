@@ -1,19 +1,9 @@
-# Dependencies
 node_modules/
-
-# Environment and secrets
 .env
 .env.*
 !.env.example
-
-# Logs and runtime output
-*.log
-
-# Build output
 dist/
 build/
-
-# Local editor and OS files
-.vscode/
-.idea/
+*.log
 .DS_Store
+coverage/
