@@ -15,6 +15,7 @@ import createWorkspaceHandler from "./sockets/workspaceHandler.js";
 import socketAuth from "./sockets/socketAuth.js"
 import logger from "./config/logger.js";
 import morgan from "morgan";
+import dns from "node:dns";
 
 const app=express();
 const server = http.createServer(app)
@@ -105,7 +106,7 @@ const normalizeMongoUrl = (url) => {
 
     return url;
 };
-
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 mongoose.connect(normalizeMongoUrl(mongoUrl)).then(()=>{
     logger.info("MongoDB connected");
     server.listen(port, host, ()=>{

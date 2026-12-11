@@ -138,7 +138,7 @@ router.put("/:id", async (req, res) => {
     const task = await Task.findOneAndUpdate(
       { _id: req.params.id, userId: req.user.userId },
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
 
     if (!task) return res.status(404).json({ message: "Task not found" });
