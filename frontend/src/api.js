@@ -1,6 +1,6 @@
 import axios from "axios";
 import { apiBaseUrl } from "./config";
-
+let apiUrl=import.meta.env.vite_api_url
 const api=axios.create({baseURL: apiBaseUrl})
 
 api.interceptors.request.use((config)=>{

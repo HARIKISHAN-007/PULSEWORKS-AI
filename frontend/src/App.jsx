@@ -57,9 +57,8 @@ const App = () => {
 
   useEffect(() => {
     if (!selected?._id || !socket.connected) return undefined;
-    setJoinStatus("Connecting to workspace...");
     socket.emit("workspace:join", selected._id, (result) => setJoinStatus(result.ok ? "Workspace joined" : result.message || "Workspace access denied"));
-    return () => { socket.emit("workspace:leave", selected._id); setJoinStatus(""); };
+    return () => { socket.emit("workspace:leave", selected._id); };
   }, [selected?._id, socketStatus]);
 
   const createWorkspace = async (event) => {

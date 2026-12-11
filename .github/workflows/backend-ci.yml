@@ -1,0 +1,17 @@
+name: To execute backend tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: \backend
+    
+    steps:
+      -name

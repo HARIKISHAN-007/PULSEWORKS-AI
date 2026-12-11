@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const backendUrl = env.VITE_DEV_BACKEND_URL || "http://localhost:3000";
+  const backendUrl = env.VITE_DEV_BACKEND_URL || "import.meta.env.vite_api_url";
 
   return {
     devtools: {
@@ -13,6 +13,9 @@ export default defineConfig(({ mode }) => {
       apply: 'serve',
     },
     plugins: [react(),tailwindcss(),],
+    build: {
+      chunkSizeWarningLimit: 600,
+    },
     server: {
       proxy: {
         "/api": { target: backendUrl, changeOrigin: true },
