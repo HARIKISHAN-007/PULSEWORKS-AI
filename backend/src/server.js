@@ -72,7 +72,7 @@ app.get("/",(req,res)=>{
 });
 
 // app.listen(3000, () =>{
-//     console.log("API running at http://localhost:3000");
+//     console.log("API running at import.meta.env.vite_api_url");
 // })
 
 
